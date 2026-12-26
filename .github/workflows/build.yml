@@ -1,0 +1,19 @@
+name: Build iPhone app
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q pantry-ios.zip -d app
+      - run: bash app/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pantry-ipa
+          path: app/Pantry.ipa
+          if-no-files-found: error
